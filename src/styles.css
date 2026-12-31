@@ -16,7 +16,7 @@ body {
 a { color: inherit; }
 img { max-width: 100%; height: auto; display: block; }
 :focus-visible { outline: 3px solid var(--light); outline-offset: 3px; }
-h1, h2, .email { font-weight: 850; font-stretch: 125%; line-height: 1; }
+h2, .email { font-weight: 850; font-stretch: 125%; line-height: 1; }
 
 .hero {
   position: relative;
@@ -60,16 +60,16 @@ h1, h2, .email { font-weight: 850; font-stretch: 125%; line-height: 1; }
   .hero img.media { position: static; display: block; height: auto; margin-top: -40%; /* skips the top of the ceiling */ }
   .hero:has(img.media)::after { background: linear-gradient(#05060f00 88%, var(--night)); }
   .hero:has(img.media) .title { position: absolute; inset: auto 0 calc(100% - 100svh); text-shadow: 0 1px 4px #05060f, 0 2px 24px #05060f; }
-  .hero:has(img.media) h1 { font-size: min(calc(70vw / var(--chars)), 20svh); }
+  .hero:has(img.media) h1 { max-width: min(54vw, 96svh); filter: drop-shadow(0 1px 4px #05060f) drop-shadow(0 2px 24px #05060f); }
 }
 .title { padding: 0 var(--gutter) clamp(20px, 3vw, 40px); }
-/* Scales to the width, whatever the name's length */
-h1 { font-size: min(calc(97vw / var(--chars)), 36svh); letter-spacing: -0.03em; margin-left: -0.05em; white-space: nowrap; }
+h1 { max-width: 165svh; }
+h1 img { width: 100%; }
 .title .socials { margin-top: 20px; gap: 12px; }
 .title .socials a { width: 54px; height: 54px; background: var(--accent); color: var(--night); }
 .title .socials a:hover { background: var(--light); }
 .title .socials svg { width: 26px; height: 26px; }
-.title p { margin-top: 14px; font-size: clamp(17px, 1.6vw, 22px); font-weight: 500; }
+.title p { margin-top: clamp(16px, 1.7vw, 26px); font-size: clamp(17px, 1.6vw, 22px); font-weight: 500; }
 #toggle { position: absolute; right: var(--gutter); bottom: clamp(20px, 3vw, 40px); }
 #toggle .play, #toggle[data-paused='true'] .pause { display: none; }
 #toggle[data-paused='true'] .play { display: block; }
