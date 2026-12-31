@@ -1,17 +1,44 @@
-# Artist site
+# mvrcel.com
 
-Built with [Astro](https://astro.build). `npm install`, then `npm run dev` to work on it or `npm run build` to output `dist/`.
+Website for MVRCEL, a DJ and producer. One static page built with [Astro](https://astro.build), set up to deploy on Cloudflare Workers.
 
-- **Name, bio, links, email:** `src/config.ts`
-- **Gallery:** off for now; set `gallery: true` in `src/config.ts` to show it
-- **Photos:** `src/assets/gallery` (shown in filename order, resized at build)
-- **Hero:** `hero` in `src/config.ts` switches between the photo (`src/assets/hero.jpg`) and the video
-- **Video:** `public/video` (`hero-1080.mp4` 16:9, `hero-vertical.mp4` 9:16, `hero-poster.jpg`)
-- **Colors and layout:** `src/styles.css`
-- **Domain:** `astro.config.mjs`
+![The site on a computer and a phone](docs/screenshot.jpg)
 
-`tools/placeholder_*` drew the stand-in video and photos and can be deleted with them.
+## Highlights
 
-## Deploys
+- Responsive hero: upright screens fill with the photo, wide screens scroll down it to the decks.
+- Images are resized to WebP at build time and served by screen size.
+- No UI framework, and very little JavaScript.
+- Optional video hero and photo gallery with a keyboard and swipe friendly viewer, switched by config.
 
-Cloudflare builds and publishes every push to `main` (build `npm run build`, deploy `npx wrangler deploy`).
+## Run it
+
+Needs Node 22.
+
+```sh
+npm install
+npm run dev      # local server
+npm run build    # output in dist/
+```
+
+## Edit it
+
+| What | Where |
+| --- | --- |
+| Name, tagline, bio, links, email | `src/config.ts` |
+| Hero: `'photo'` or `'video'` | `hero` in `src/config.ts` |
+| Gallery on or off | `gallery` in `src/config.ts` |
+| Hero photo | `src/assets/hero.jpg` (strip location metadata first) |
+| Gallery photos | `src/assets/gallery/`, shown in filename order |
+| Video | `public/video/` (16:9, 9:16 and a poster) |
+| Colors and layout | `src/styles.css` |
+
+The gallery images and video are placeholders drawn by the scripts in `tools/`.
+
+## Deploy
+
+Cloudflare Workers Builds, with build command `npm run build` and deploy command `npx wrangler deploy`.
+
+## Credits
+
+Built with [Claude Code](https://claude.com/claude-code). Social icons from [Simple Icons](https://simpleicons.org). Photo and name are not licensed for reuse.
