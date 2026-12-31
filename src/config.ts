@@ -1,4 +1,5 @@
 // Everything you're likely to change lives here.
+// New name? Also swap src/assets/logo.svg and public/favicon.svg + .png.
 const name = 'MVRCEL';
 
 interface Site {
