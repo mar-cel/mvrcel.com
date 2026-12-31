@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "mvrcel-site",
+  "name": "mvrcel-com",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist" }
 }
