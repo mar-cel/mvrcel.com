@@ -11,13 +11,13 @@ interface Site {
 
 export const site: Site = {
   name,
-  tagline: 'DJ and producer',
+  tagline: 'DJ & producer',
   email: 'booking@mvrcel.com',
   socials: [
     { icon: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/its.mvrcel/' },
     { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/itsmvrcel' },
   ],
-  bio: `${name} is a San Francisco-based DJ and producer who grew up in the Bay Area. Behind the decks since 2014, ${name} built a sound on open-format sets spanning EDM, pop and hip hop. In 2026, that turned into original music, with a focus on melodic bass and dubstep.`,
+  bio: `${name} is a San Francisco-based DJ & producer who grew up in the Bay Area. Behind the decks since 2014, ${name} built a sound on open-format sets spanning EDM, pop and hip hop. In 2026, that turned into original music, with a focus on melodic bass and dubstep.`,
   hero: 'photo', // 'photo' (src/assets/hero.jpg) or 'video' (files below)
   gallery: false, // true shows src/assets/gallery under the bio
   video: {

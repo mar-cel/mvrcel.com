@@ -1,6 +1,6 @@
 # mvrcel.com
 
-Website for MVRCEL, a DJ and producer. One static page built with [Astro](https://astro.build), set up to deploy on Cloudflare Workers.
+Website for MVRCEL, a DJ & producer. One static page built with [Astro](https://astro.build), set up to deploy on Cloudflare Workers.
 
 ![The site on a computer and a phone](docs/screenshot.jpg)
 
