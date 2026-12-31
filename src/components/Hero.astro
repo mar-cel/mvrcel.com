@@ -1,0 +1,25 @@
+---
+import { site } from '../config';
+import HeroPhoto from './HeroPhoto.astro';
+import HeroVideo from './HeroVideo.astro';
+import Socials from './Socials.astro';
+---
+<header class="hero" id="top">
+  {site.hero === 'video' ? <HeroVideo /> : <HeroPhoto />}
+  <div class="title">
+    <h1 style={`--chars:${site.name.length}`}>{site.name}</h1>
+    <p>{site.tagline}</p>
+    <Socials email />
+  </div>
+</header>
+<script>
+  // Safety net: shrink the name if its letters run wider than the page
+  const h1 = document.querySelector<HTMLElement>('h1')!;
+  const fit = () => {
+    h1.style.fontSize = '';
+    const over = h1.scrollWidth / h1.clientWidth;
+    if (over > 1) h1.style.fontSize = `${parseFloat(getComputedStyle(h1).fontSize) / over}px`;
+  };
+  document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
+</script>

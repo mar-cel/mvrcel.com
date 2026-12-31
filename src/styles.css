@@ -1,0 +1,118 @@
+:root {
+  --night: #05060f;
+  --accent: #6b98ff;
+  --light: #eef0ff;
+  --gutter: max(5vw, 18px);
+}
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { scroll-behavior: smooth; background: var(--night); }
+body {
+  color-scheme: dark;
+  background: var(--night);
+  color: var(--light);
+  font: 17px/1.6 'Archivo Variable', Archivo, Arial, sans-serif;
+  overflow-x: clip;
+}
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 3px solid var(--light); outline-offset: 3px; }
+h1, h2, .email { font-weight: 850; font-stretch: 125%; line-height: 1; }
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero .media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+/* Which part of the photo stays in view when it's cropped */
+@media (orientation: portrait) { .hero img.media { object-position: 76% 50%; } }
+/* Keeps text readable over any footage */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#05060f00 52%, #05060fd9 86%, var(--night));
+}
+.socials { list-style: none; padding: 0; display: flex; gap: 10px; }
+.socials a, #toggle {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--light);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.socials a:hover, #toggle:hover { background: var(--accent); color: var(--night); }
+/* Wide screens: the vertical photo shows at full width and you scroll down it to the decks */
+@media (orientation: landscape) {
+  .hero:has(img.media) { display: block; height: auto; min-height: 0; }
+  .hero img.media { position: static; display: block; height: auto; margin-top: -40%; /* skips the top of the ceiling */ }
+  .hero:has(img.media)::after { background: linear-gradient(#05060f00 88%, var(--night)); }
+  .hero:has(img.media) .title { position: absolute; inset: auto 0 calc(100% - 100svh); text-shadow: 0 1px 4px #05060f, 0 2px 24px #05060f; }
+  .hero:has(img.media) h1 { font-size: min(calc(70vw / var(--chars)), 20svh); }
+}
+.title { padding: 0 var(--gutter) clamp(20px, 3vw, 40px); }
+/* Scales to the width, whatever the name's length */
+h1 { font-size: min(calc(97vw / var(--chars)), 36svh); letter-spacing: -0.03em; margin-left: -0.05em; white-space: nowrap; }
+.title .socials { margin-top: 20px; gap: 12px; }
+.title .socials a { width: 54px; height: 54px; background: var(--accent); color: var(--night); }
+.title .socials a:hover { background: var(--light); }
+.title .socials svg { width: 26px; height: 26px; }
+.title p { margin-top: 14px; font-size: clamp(17px, 1.6vw, 22px); font-weight: 500; }
+#toggle { position: absolute; right: var(--gutter); bottom: clamp(20px, 3vw, 40px); }
+#toggle .play, #toggle[data-paused='true'] .pause { display: none; }
+#toggle[data-paused='true'] .play { display: block; }
+
+.bio {
+  padding: clamp(64px, 9vw, 140px) var(--gutter);
+}
+.bio p { max-width: 44em; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.5; text-wrap: pretty; }
+
+.gallery { padding: 0 var(--gutter) clamp(64px, 9vw, 140px); }
+/* Each photo spans rows by its shape; "dense" drops it into the shortest column */
+.wrap { container-type: inline-size; }
+.grid { --cols: 3; --gap: 12px; --col: calc((100cqw + var(--gap)) / var(--cols)); display: grid; grid-template-columns: repeat(var(--cols), var(--col)); grid-auto-rows: calc(var(--col) / 48); grid-auto-flow: dense; margin-bottom: calc(var(--gap) * -1); }
+.grid a { display: block; margin: 0 var(--gap) var(--gap) 0; overflow: hidden; }
+.grid img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s; }
+.grid a:hover img { transform: scale(1.03); }
+
+#lightbox { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: #03040af5; color: var(--light); }
+.track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.track figure { flex: 0 0 100%; height: 100%; display: grid; place-items: center; scroll-snap-align: center; padding: 64px clamp(0px, 7vw, 90px); }
+.track img { max-height: calc(100vh - 128px); max-height: calc(100dvh - 128px); width: auto; object-fit: contain; }
+#lightbox button { position: absolute; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #1b1f45; color: inherit; cursor: pointer; }
+#lightbox button:hover { background: var(--accent); color: var(--night); }
+#lightbox button:disabled { visibility: hidden; }
+#lightbox svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+#lightbox .close { top: 10px; right: 12px; }
+#lightbox .prev { left: 12px; top: calc(50% - 24px); }
+#lightbox .next { right: 12px; top: calc(50% - 24px); }
+
+footer { background: var(--accent); color: var(--night); padding: clamp(48px, 6vw, 96px) var(--gutter) 28px; }
+footer h2 { font-size: 22px; }
+.email { display: inline-block; margin: 14px 0 48px; font-size: clamp(19px, 6.2vw, 40px); letter-spacing: -0.02em; text-decoration: none; }
+.email:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.end { display: flex; justify-content: space-between; align-items: center; }
+.end small { font-size: 15px; font-weight: 600; }
+footer .socials a:hover { background: var(--light); color: var(--night); }
+footer :focus-visible { outline-color: var(--night); }
+
+@media (max-width: 700px) {
+  .grid { --cols: 2; --gap: 8px; }
+  #lightbox .prev, #lightbox .next { top: auto; bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

@@ -1,0 +1,30 @@
+---
+import { site } from '../config';
+---
+<video class="media" id="hero-video" autoplay muted loop playsinline preload="auto" poster={site.video.poster} aria-hidden="true" tabindex="-1">
+  <source src={site.video.tall} type="video/mp4" media="(orientation: portrait)" />
+  <source src={site.video.wide} type="video/mp4" />
+</video>
+<button id="toggle" type="button" aria-label="Pause video">
+  <svg class="pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+  <svg class="play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+</button>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('#hero-video')!;
+  const btn = document.querySelector<HTMLButtonElement>('#toggle')!;
+  const sync = () => {
+    btn.dataset.paused = String(video.paused);
+    btn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+  };
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  btn.addEventListener('click', () => (video.paused ? video.play().catch(sync) : video.pause()));
+  // Some browsers hold autoplay (e.g. low power mode) until the first touch or click
+  video.muted = true;
+  video.play().catch(() => {
+    addEventListener('pointerdown', (e) => {
+      if (!btn.contains(e.target as Node)) video.play().catch(sync);
+    }, { once: true });
+  });
+  sync();
+</script>

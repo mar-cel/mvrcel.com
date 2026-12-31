@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/hero.jpg';
+---
+<Image
+  class="media"
+  src={photo}
+  alt="DJ in headphones playing a set on a controller in a blue-lit club"
+  width={2400}
+  height={3600}
+  widths={[800, 1200, 1700, 2400, 3200]}
+  sizes="(orientation: landscape) 100vw, max(100vw, 67vh)"
+  format="webp"
+  quality={80}
+  loading="eager"
+  fetchpriority="high"
+/>

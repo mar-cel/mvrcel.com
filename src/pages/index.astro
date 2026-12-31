@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Gallery from '../components/Gallery.astro';
+import Socials from '../components/Socials.astro';
+import { site } from '../config';
+---
+<Base>
+  <Hero />
+  <main>
+    <section class="bio" id="bio" aria-label="Bio">
+      <p>{site.bio}</p>
+    </section>
+    {site.gallery && <Gallery />}
+  </main>
+  <footer id="contact">
+    <h2>Booking</h2>
+    <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+    <div class="end"><small>© {new Date().getFullYear()} {site.name}</small><Socials /></div>
+  </footer>
+</Base>

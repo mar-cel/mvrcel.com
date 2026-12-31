@@ -1,0 +1,27 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles.css';
+import { getImage } from 'astro:assets';
+import photo from '../assets/hero.jpg';
+import { site } from '../config';
+const title = `${site.name} | ${site.tagline}`;
+const share = site.hero === 'video' ? site.video.poster : (await getImage({ src: photo, width: 1200, format: 'jpeg', quality: 80 })).src;
+const icon = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#6b98ff"/><text x="32" y="47" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="42" fill="#05060f">${site.name[0]}</text></svg>`)}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={site.tagline} />
+    <meta name="theme-color" content="#05060f" />
+    <link rel="icon" href={icon} />
+    <link rel="canonical" href={Astro.site} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.tagline} />
+    <meta property="og:image" content={new URL(share, Astro.site)} />
+  </head>
+  <body><slot /></body>
+</html>
